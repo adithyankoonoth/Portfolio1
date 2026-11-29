@@ -1,0 +1,179 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Code2, Sparkles } from 'lucide-react';
+import { PROJECTS } from '../data/portfolio';
+import { TiltCard3D } from '../components/TiltCard3D';
+import { HandwrittenNote } from '../components/HandwrittenNote';
+
+export const ProjectsSection: React.FC = () => {
+  const featured = PROJECTS.filter((p) => p.featured);
+  const others = PROJECTS.filter((p) => !p.featured);
+
+  return (
+    <section
+      id="projects"
+      className="relative z-10 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28"
+    >
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
+            04 / Selected Works
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Featured Builds
+          </h2>
+        </div>
+        <HandwrittenNote text="some of my favorite builds ↓" rotate={3} />
+      </div>
+
+      {/* Featured 2-Column 3D Spotlight */}
+      <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {featured.map((project, idx) => (
+          <motion.div
+            key={project.index}
+            initial={{ opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: idx * 0.1 }}
+          >
+            <TiltCard3D
+              className="p-7 sm:p-8"
+              maxTilt={8}
+              glowColor="rgba(255, 255, 255, 0.18)"
+            >
+              <div className="flex h-full flex-col justify-between gap-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[11px] text-white">
+                      <Sparkles className="h-3 w-3" />
+                      {project.fileTag}
+                    </span>
+                    <span className="font-mono text-xs text-neutral-500">
+                      #{project.index}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
+                    {project.title}
+                  </h3>
+                  {project.subtitle && (
+                    <p className="mt-1 font-mono text-xs text-neutral-400">
+                      {project.subtitle}
+                    </p>
+                  )}
+
+                  <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="space-y-5">
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-neutral-300"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                    {project.handwrittenNote ? (
+                      <span className="font-hand text-xl text-neutral-300">
+                        {project.handwrittenNote}
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono text-xs font-semibold text-black transition hover:bg-neutral-200"
+                    >
+                      <span>{project.ctaLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </TiltCard3D>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Remaining Projects Grid */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {others.map((project, idx) => (
+          <motion.div
+            key={project.index}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: idx * 0.06 }}
+          >
+            <TiltCard3D className="p-6" maxTilt={9}>
+              <div className="flex h-full flex-col justify-between gap-5">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white">
+                      <Code2 className="h-3.5 w-3.5" />
+                      {project.fileTag}
+                    </span>
+                    <span className="font-mono text-xs text-neutral-500">
+                      #{project.index}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-xl font-bold text-white">
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-300">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-md border border-white/15 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-neutral-300"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/10 pt-3.5">
+                    {project.handwrittenNote ? (
+                      <span className="font-hand text-lg text-neutral-300">
+                        {project.handwrittenNote}
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1 font-mono text-xs font-semibold text-white transition hover:text-neutral-300"
+                    >
+                      <span>{project.ctaLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </TiltCard3D>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+};

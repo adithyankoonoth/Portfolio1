@@ -1,0 +1,191 @@
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
+import { SOCIALS } from '../data/portfolio';
+import { TiltCard3D } from '../components/TiltCard3D';
+import { HandwrittenNote } from '../components/HandwrittenNote';
+
+export const ContactSection: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+  const [sent, setSent] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('adithyankoonoth@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = 'mailto:adithyankoonoth@gmail.com';
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!message.trim()) return;
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${name.trim() || 'Visitor'}`
+    );
+    const body = encodeURIComponent(message.trim());
+    window.location.href = `mailto:adithyankoonoth@gmail.com?subject=${subject}&body=${body}`;
+    setSent(true);
+    setTimeout(() => setSent(false), 3500);
+  };
+
+  return (
+    <section
+      id="contact"
+      className="relative z-10 mx-auto max-w-6xl px-5 pt-24 pb-16 sm:px-8 sm:pt-28"
+    >
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
+            05 / Connect
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Let&apos;s Build Together
+          </h2>
+        </div>
+        <HandwrittenNote text="always up for wild ideas" rotate={-3} />
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left Info & Socials */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-6"
+        >
+          <TiltCard3D className="p-7 sm:p-8" maxTilt={6}>
+            <div className="flex h-full flex-col justify-between gap-8">
+              <div>
+                <p className="text-base leading-relaxed text-neutral-300 sm:text-lg">
+                  Open to internships, hardware/AI collaborations, and interesting
+                  conversations. Always up for discussing new projects, creative ideas,
+                  or opportunities to build something extraordinary.
+                </p>
+
+                {/* Copy Email Bar */}
+                <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-white/20 bg-black/70 px-4 py-3">
+                  <span className="truncate font-mono text-xs text-white sm:text-sm">
+                    adithyankoonoth@gmail.com
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 font-mono text-xs font-semibold text-black transition hover:bg-neutral-200"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Social Links */}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {SOCIALS.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={s.href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={s.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                    className="group flex items-center justify-between rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 transition hover:border-white/50 hover:bg-white/10"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-white">{s.label}</p>
+                      <p className="font-mono text-[11px] text-neutral-400">{s.handle}</p>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </TiltCard3D>
+        </motion.div>
+
+        {/* Right Interactive Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="lg:col-span-6"
+        >
+          <TiltCard3D className="p-7 sm:p-8" maxTilt={6}>
+            <form onSubmit={handleSubmit} className="flex h-full flex-col justify-between gap-5">
+              <div className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block font-mono text-xs tracking-wider text-neutral-400 uppercase"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Ada Lovelace"
+                    className="w-full rounded-xl border border-white/15 bg-black/75 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="mb-2 block font-mono text-xs tracking-wider text-neutral-400 uppercase"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={5}
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tell me about the hardware, AI, or web project you want to build..."
+                    className="w-full resize-none rounded-xl border border-white/15 bg-black/75 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_28px_rgba(255,255,255,0.2)] transition hover:bg-neutral-200"
+              >
+                <Send className="h-4 w-4" />
+                <span>{sent ? 'Opening Mail Client...' : 'Send Message'}</span>
+              </button>
+            </form>
+          </TiltCard3D>
+        </motion.div>
+      </div>
+
+      {/* Footer */}
+      <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-center sm:flex-row sm:text-left">
+        <div className="flex items-center gap-3">
+          <span className="font-hand text-2xl text-white">Adithyan K</span>
+          <span className="text-neutral-600">·</span>
+          <span className="font-mono text-xs text-neutral-400">© 2026</span>
+        </div>
+
+        <p className="font-mono text-xs text-neutral-400">
+          Made with ☕ in Keralam
+        </p>
+      </footer>
+    </section>
+  );
+};
