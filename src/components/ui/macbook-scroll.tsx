@@ -4,8 +4,10 @@ import {
   AnimatePresence,
   type MotionValue,
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -55,6 +57,30 @@ export const MacbookScroll = ({
 
   const [viewport, setViewport] = useState({ width: 1280, height: 800 });
   const [showScrollHint, setShowScrollHint] = useState(false);
+
+  // Subtle interactive 3D tilt + specular sheen when hovering the closed MacBook
+  const hoverX = useMotionValue(0.5);
+  const hoverY = useMotionValue(0.5);
+  const smoothHoverX = useSpring(hoverX, { stiffness: 160, damping: 22 });
+  const smoothHoverY = useSpring(hoverY, { stiffness: 160, damping: 22 });
+  const closedTiltX = useTransform(smoothHoverY, [0, 1], [7, -7]);
+  const closedTiltY = useTransform(smoothHoverX, [0, 1], [-8, 8]);
+  const sheenX = useTransform(smoothHoverX, [0, 1], ["15%", "85%"]);
+  const sheenY = useTransform(smoothHoverY, [0, 1], ["15%", "85%"]);
+  const hoverInfluence = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
+  const activeTiltX = useTransform(
+    [closedTiltX, hoverInfluence],
+    ([tilt, inf]) => (shouldReduceMotion ? 0 : (tilt as number) * (inf as number)),
+  );
+  const activeTiltY = useTransform(
+    [closedTiltY, hoverInfluence],
+    ([tilt, inf]) => (shouldReduceMotion ? 0 : (tilt as number) * (inf as number)),
+  );
+  const sheenBackground = useTransform(
+    [sheenX, sheenY],
+    ([sx, sy]) =>
+      `radial-gradient(360px circle at ${sx} ${sy}, rgba(255,255,255,0.14), transparent 65%)`,
+  );
 
   useEffect(() => {
     const update = () => {
@@ -260,8 +286,22 @@ export const MacbookScroll = ({
 
         {/* Continuous Laptop -> Fullscreen Stage */}
         <motion.div
-          style={{ y: assemblyY }}
-          className="relative flex flex-col items-center justify-center"
+          style={{
+            y: assemblyY,
+            rotateX: activeTiltX,
+            rotateY: activeTiltY,
+            transformStyle: "preserve-3d",
+          }}
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            hoverX.set(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)));
+            hoverY.set(Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)));
+          }}
+          onMouseLeave={() => {
+            hoverX.set(0.5);
+            hoverY.set(0.5);
+          }}
+          className="relative flex flex-col items-center justify-center [perspective:1400px]"
         >
           {/* LID WRAPPER: explicit z-30 so closed lid ALWAYS sits on top of the z-10 keyboard base */}
           <div className="relative z-30 flex items-end justify-center [perspective:1400px]">
@@ -286,12 +326,50 @@ export const MacbookScroll = ({
                   boxShadow:
                     "0px 0px 0px 1px rgba(255,255,255,0.22) inset, 0px 30px 80px rgba(0,0,0,0.98)",
                 }}
-                className="absolute inset-0 flex flex-col items-center justify-start rounded-2xl bg-gradient-to-b from-[#1e1e22] via-[#0c0c0e] to-[#050506] pt-9 sm:pt-11"
+                className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#202024] via-[#0d0d10] to-[#050506]"
               >
-                <div className="pointer-events-none absolute inset-3 rounded-xl border border-white/10" />
-                <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+                {/* Live cursor-tracked anodized metallic sheen */}
+                <motion.div
+                  aria-hidden
+                  style={{ background: sheenBackground }}
+                  className="pointer-events-none absolute inset-0"
+                />
+
+                {/* Subtle etched ECE / orbital schematic lines on the obsidian shell */}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 512 352"
+                  fill="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]"
+                >
+                  <circle cx="256" cy="176" r="132" stroke="white" strokeWidth="0.8" strokeDasharray="4 6" />
+                  <circle cx="256" cy="176" r="192" stroke="white" strokeWidth="0.6" />
+                  <path d="M40 72H142L168 98H220" stroke="white" strokeWidth="0.8" />
+                  <path d="M472 280H370L344 254H292" stroke="white" strokeWidth="0.8" />
+                  <circle cx="40" cy="72" r="2.5" fill="white" />
+                  <circle cx="472" cy="280" r="2.5" fill="white" />
+                </svg>
+
+                {/* CNC chamfered inner rim */}
+                <div className="pointer-events-none absolute inset-3 rounded-xl border border-white/12" />
+                <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/55 to-transparent" />
+
+                {/* Minimal hardware badge & location coordinates on corners */}
+                <span className="pointer-events-none absolute top-6 left-7 font-mono text-[9px] tracking-[0.25em] text-neutral-500 uppercase">
+                  SYS // 01
+                </span>
+                <span className="pointer-events-none absolute top-6 right-7 font-mono text-[9px] tracking-[0.22em] text-neutral-500 uppercase">
+                  10.17° N · 76.34° E
+                </span>
+                <span className="pointer-events-none absolute bottom-6 left-7 -rotate-3 font-hand text-base text-neutral-400">
+                  ece · space · ai
+                </span>
+                <span className="pointer-events-none absolute right-7 bottom-6 font-mono text-[9px] tracking-[0.25em] text-neutral-500 uppercase">
+                  MK-IV
+                </span>
+
                 {/* Front thumb notch accent on bottom lip of closed lid */}
-                <div className="pointer-events-none absolute bottom-1.5 h-1 w-14 rounded-full bg-white/15" />
+                <div className="pointer-events-none absolute bottom-1.5 h-1 w-14 rounded-full bg-white/20" />
 
                 <div
                   aria-label={lidLabel}
@@ -312,28 +390,29 @@ export const MacbookScroll = ({
                         "bg-[#d4d4d4] text-black border-neutral-900",
                       ];
                       const theme = tileThemes[idx % tileThemes.length];
+                      const tiltDeg = idx % 2 === 0 ? -2 : 2;
                       return (
                         <motion.span
                           key={`${char}-${idx}`}
                           initial={
                             shouldReduceMotion
                               ? undefined
-                              : { opacity: 0, y: -8 }
+                              : { opacity: 0, y: -8, rotate: 0 }
                           }
-                          animate={{ opacity: 1, y: 0 }}
+                          animate={{ opacity: 1, y: 0, rotate: tiltDeg }}
                           transition={{
                             duration: 0.35,
                             delay: idx * 0.04,
                             ease: "easeOut",
                           }}
                           whileHover={
-                            shouldReduceMotion ? undefined : { y: -3 }
+                            shouldReduceMotion ? undefined : { y: -5, rotate: 0, scale: 1.06 }
                           }
                           style={{
                             boxShadow: "2px 4px 0px #000000",
                           }}
                           className={cn(
-                            "flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] font-sans text-base font-extrabold tracking-tight select-none sm:h-11 sm:w-11 sm:text-xl",
+                            "flex h-9 w-9 cursor-default items-center justify-center rounded-lg border-[1.5px] font-sans text-base font-extrabold tracking-tight select-none sm:h-11 sm:w-11 sm:text-xl",
                             theme,
                           )}
                         >
