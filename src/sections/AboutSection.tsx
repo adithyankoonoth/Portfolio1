@@ -58,16 +58,19 @@ export const AboutSection: React.FC = () => {
           text={PROFILE.manifesto}
           highlightWords={[
             'ECE',
-            'hardware',
-            'reality',
-            'software',
-            'intelligence.',
+            'silicon',
+            'code',
+            'real-world',
+            'machines',
             'space-grade',
             'satellite',
+            'hardware',
+            'custom',
             'PCBs',
+            'real-time',
             'AI',
             'co-pilots',
-            'constrained',
+            'intelligence',
           ]}
           className="font-display text-2xl font-medium tracking-tight sm:text-4xl lg:text-[2.6rem]"
         />

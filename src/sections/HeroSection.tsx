@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Cpu, MapPin, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Cpu, Sparkles } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { TiltCard3D } from '../components/TiltCard3D';
 import { HandwrittenNote } from '../components/HandwrittenNote';
@@ -45,7 +45,7 @@ export const HeroSection: React.FC = () => {
 
             <div className="mt-2">
               <HandwrittenNote
-                text="hardware reality × software intelligence"
+                text="i build cool stuffs."
                 arrow="up-right"
                 rotate={-2}
                 className="text-neutral-300"
@@ -145,33 +145,12 @@ export const HeroSection: React.FC = () => {
                     <span className="font-mono text-xs">Adithyan K</span>
                   </div>
                 )}
-
-                {/* Bottom glass overlay badge */}
-                <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/20 bg-black/75 px-3 py-2 backdrop-blur-md">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-display text-xs font-bold text-white sm:text-sm">
-                        Adithyan K
-                      </p>
-                      <p className="font-mono text-[10px] text-neutral-300 sm:text-[11px]">
-                        ECE · Satellite &amp; Embedded
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[10px] text-neutral-300 sm:text-[11px]">
-                      <MapPin className="h-3 w-3 text-white" />
-                      Keralam
-                    </span>
-                  </div>
-                </div>
               </div>
 
               {/* Mini Handwritten Signature */}
-              <div className="flex items-center justify-between px-1">
+              <div className="flex items-center justify-start px-1">
                 <span className="font-hand text-lg text-neutral-200 sm:text-xl">
                   &ldquo;I build stuffs.&rdquo;
-                </span>
-                <span className="font-mono text-[10px] text-neutral-400 sm:text-[11px]">
-                  SSET &apos;27
                 </span>
               </div>
             </div>

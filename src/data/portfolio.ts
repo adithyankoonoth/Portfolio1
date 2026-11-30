@@ -37,7 +37,7 @@ export const PROFILE = {
   name: 'Adithyan K',
   shortName: 'Adithyan',
   handle: 'adithyan.k',
-  eyebrow: 'ECE Undergrad · Tinkerer · Maker',
+  eyebrow: 'Explorer · Tinkerer · Maker',
   tagline:
     'Building at the intersection of embedded systems, open-source hardware, and the future of intelligent machines.',
   roles: [
@@ -49,10 +49,10 @@ export const PROFILE = {
   location: 'Keralam, India',
   institution: 'SCMS School of Engineering and Technology',
   manifesto:
-    "I'm a 4th-year ECE student at SCMS School of Engineering and Technology, obsessed with bridging hardware reality and software intelligence. From space-grade satellite systems and custom PCBs to AI co-pilots and community platforms, I build things that live at the edge of what constrained systems can do.",
+    "I'm a 4th-year ECE student at SCMS School of Engineering and Technology who loves turning raw silicon and code into real-world machines. From space-grade satellite hardware and custom PCBs to real-time AI co-pilots and tools people actually use — I build where hardware meets intelligence.",
   aboutParagraphs: [
-    'My focus lies in microcontroller architecture, PCB designing, and embedded programming — pushing the boundaries of real-time, resource-constrained systems.',
-    'Beyond silicon and firmware, I lead campus maker communities, mentor fellow builders, and contribute to open-source to make technology more accessible for everyone.',
+    'I live for the craft of making constrained systems do the unexpected — designing custom PCBs, writing bare-metal firmware, and pairing them with intelligent software that reacts in real time.',
+    'Outside the lab, I build momentum around people: leading campus maker communities, mentoring first-time builders, and shipping open-source projects from Keralam.',
   ],
   stats: [
     { value: '4th', label: 'Year ECE Student' },
