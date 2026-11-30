@@ -133,7 +133,7 @@ export const HeroSection: React.FC = () => {
               <div className="relative aspect-[4/4.1] w-full overflow-hidden rounded-xl border border-red-400/15 bg-gradient-to-b from-red-950/30 to-black">
                 {!imgError ? (
                   <img
-                    src="/profile.png"
+                    src={`${import.meta.env.BASE_URL}profile.png`}
                     alt="Adithyan K"
                     onError={() => setImgError(true)}
                     className="h-full w-full object-cover object-top contrast-115 saturate-90 transition duration-700 hover:scale-105 hover:saturate-100"
