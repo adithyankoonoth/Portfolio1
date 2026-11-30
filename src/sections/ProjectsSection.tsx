@@ -4,6 +4,7 @@ import { ArrowUpRight, Code2, Sparkles } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import { TiltCard3D } from '../components/TiltCard3D';
 import { HandwrittenNote } from '../components/HandwrittenNote';
+import { ProjectBanner } from '../components/ProjectBanner';
 
 export const ProjectsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -70,6 +71,10 @@ export const ProjectsSection: React.FC = () => {
                     <span className="font-mono text-xs text-neutral-500">
                       #{project.index}
                     </span>
+                  </div>
+
+                  <div className="mt-4">
+                    <ProjectBanner fileTag={project.fileTag} />
                   </div>
 
                   <h3 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
@@ -145,6 +150,10 @@ export const ProjectsSection: React.FC = () => {
                     <span className="font-mono text-xs text-neutral-500">
                       #{project.index}
                     </span>
+                  </div>
+
+                  <div className="mt-3.5">
+                    <ProjectBanner fileTag={project.fileTag} />
                   </div>
 
                   <h3 className="mt-4 font-display text-xl font-bold text-white">

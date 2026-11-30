@@ -31,13 +31,13 @@ export const AboutSection: React.FC = () => {
       >
         <div>
           <span className="font-mono text-xs tracking-[0.25em] text-red-400 uppercase">
-            01 / Manifesto
+            01 / About Me
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Bridging Silicon &amp; Intelligence
+            Hardware Reality &times; Software Intelligence
           </h2>
         </div>
-        <HandwrittenNote text="scroll to illuminate ↓" rotate={-3} />
+        <HandwrittenNote text="still taking things apart ↓" rotate={-3} />
       </motion.div>
 
       {/* Scroll-drawn crimson-to-transparent hairline divider */}
@@ -58,21 +58,21 @@ export const AboutSection: React.FC = () => {
           text={PROFILE.manifesto}
           highlightWords={[
             'ECE',
-            'silicon',
-            'code',
-            'real-world',
-            'machines',
-            'space-grade',
-            'satellite',
+            'open-source',
+            'hardware-software',
+            'microcontroller',
+            'PCB',
+            'embedded',
             'hardware',
-            'custom',
-            'PCBs',
-            'real-time',
-            'AI',
-            'co-pilots',
+            'reality',
+            'software',
             'intelligence',
+            'constrained',
+            'communities',
+            'mentor',
+            'everyone',
           ]}
-          className="font-display text-2xl font-medium tracking-tight sm:text-4xl lg:text-[2.6rem]"
+          className="font-display text-xl font-medium tracking-tight sm:text-3xl lg:text-[2.15rem]"
         />
       </motion.div>
 
@@ -90,7 +90,7 @@ export const AboutSection: React.FC = () => {
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 rounded-full border border-red-400/25 bg-red-950/35 px-3 py-1 font-mono text-xs text-rose-100">
                   <Compass className="h-3.5 w-3.5 text-red-400" />
-                  <span>Engineering Philosophy</span>
+                  <span>Origin &amp; Craft</span>
                 </div>
                 {PROFILE.aboutParagraphs.map((para, idx) => (
                   <p key={idx} className="text-base leading-relaxed text-neutral-300 sm:text-lg">

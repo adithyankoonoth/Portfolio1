@@ -38,7 +38,7 @@ export const SkillsSection: React.FC = () => {
             Stack &amp; Capabilities
           </h2>
         </div>
-        <HandwrittenNote text="from bare-metal C to ML pipelines" rotate={2} />
+        <HandwrittenNote text="from circuits to code" rotate={2} />
       </motion.div>
 
       <motion.div

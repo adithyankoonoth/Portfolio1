@@ -39,7 +39,7 @@ export const PROFILE = {
   handle: 'adithyan.k',
   eyebrow: 'Explorer · Tinkerer · Maker',
   tagline:
-    'Building at the intersection of embedded systems, open-source hardware, and the future of intelligent machines.',
+    'It started by breaking things open just to see what lived inside. Today I build at the intersection of embedded systems, open-source hardware, and the future of intelligent machines.',
   roles: [
     'Satellite Systems Intern @ GAIA Space',
     'Embedded Systems & PCB Designer',
@@ -49,10 +49,10 @@ export const PROFILE = {
   location: 'Keralam, India',
   institution: 'SCMS School of Engineering and Technology',
   manifesto:
-    "I'm a 4th-year ECE student at SCMS School of Engineering and Technology who loves turning raw silicon and code into real-world machines. From space-grade satellite hardware and custom PCBs to real-time AI co-pilots and tools people actually use — I build where hardware meets intelligence.",
+    "I'm a driven 4th-year ECE student at SCMS School of Engineering and Technology, passionate about leveraging cutting-edge technologies and open-source platforms to build innovative hardware-software solutions. My focus lies in microcontroller architecture, PCB designing, and embedded programming — bridging the gap between hardware reality and software intelligence. I'm always pushing the boundaries of what's possible with constrained systems. I lead communities, mentor peers, and contribute to open-source to make technology more accessible for everyone.",
   aboutParagraphs: [
-    'I live for the craft of making constrained systems do the unexpected — designing custom PCBs, writing bare-metal firmware, and pairing them with intelligent software that reacts in real time.',
-    'Outside the lab, I build momentum around people: leading campus maker communities, mentoring first-time builders, and shipping open-source projects from Keralam.',
+    'As a kid, nothing stayed in one piece around me — I used to break things open just to see what was inside, and try to make something new out of the parts.',
+    'That same curiosity still drives everything I build today. Whether I am working on electronics, writing software, or mentoring fellow makers on campus, I still approach every problem the same way: open it up, see how it ticks, and create something new.',
   ],
   stats: [
     { value: '4th', label: 'Year ECE Student' },
