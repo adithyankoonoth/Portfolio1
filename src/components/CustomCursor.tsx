@@ -53,11 +53,11 @@ export const CustomCursor: React.FC = () => {
         width: hoveringInteractive ? 46 : 20,
         height: hoveringInteractive ? 46 : 20,
         borderColor: hoveringInteractive
-          ? 'rgba(255, 255, 255, 0.9)'
-          : 'rgba(255, 255, 255, 0.45)',
+          ? 'rgba(248, 113, 113, 0.9)'
+          : 'rgba(252, 165, 165, 0.5)',
         backgroundColor: hoveringInteractive
-          ? 'rgba(255, 255, 255, 0.12)'
-          : 'rgba(255, 255, 255, 0.02)',
+          ? 'rgba(185, 28, 28, 0.16)'
+          : 'rgba(185, 28, 28, 0.04)',
       }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className="pointer-events-none fixed top-0 left-0 z-50 hidden rounded-full border backdrop-blur-[1px] md:block"

@@ -24,7 +24,7 @@ const Word: React.FC<WordProps> = ({ word, progress, range, isHighlight }) => {
         style={{ opacity, y }}
         className={
           isHighlight
-            ? 'font-bold text-white underline decoration-white/35 decoration-1 underline-offset-8 drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]'
+            ? 'bg-gradient-to-r from-white via-rose-100 to-red-400 bg-clip-text font-bold text-transparent underline decoration-red-500/50 decoration-1 underline-offset-8 drop-shadow-[0_0_20px_rgba(220,38,38,0.4)]'
             : 'text-neutral-200'
         }
       >

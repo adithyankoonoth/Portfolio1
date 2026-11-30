@@ -2,9 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * Pure monochrome 3D orbital starfield + rotating geodesic wireframe sphere.
+ * Dark crimson-to-black 3D orbital starfield + rotating geodesic wireframe sphere.
  * Uses Three.js WebGL when available, and seamlessly falls back to a 60fps
- * 3D-projected HTML5 2D Canvas renderer when WebGL is disabled (e.g. sandboxed webviews).
+ * 3D-projected HTML5 2D Canvas renderer when WebGL is disabled.
  */
 export const ThreeCanvas: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -15,7 +15,6 @@ export const ThreeCanvas: React.FC = () => {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Probe WebGL safely without letting Three.js log console errors
     const probeCanvas = document.createElement('canvas');
     const gl =
       probeCanvas.getContext('webgl2', { antialias: true }) ||
@@ -36,7 +35,7 @@ export const ThreeCanvas: React.FC = () => {
       }
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x000000, 0.032);
+      scene.fog = new THREE.FogExp2(0x050102, 0.032);
 
       const camera = new THREE.PerspectiveCamera(
         55,
@@ -48,7 +47,7 @@ export const ThreeCanvas: React.FC = () => {
 
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setClearColor(0x000000, 1);
+      renderer.setClearColor(0x030102, 1);
       container.appendChild(renderer.domElement);
 
       const particleCount = 1100;
@@ -62,10 +61,10 @@ export const ThreeCanvas: React.FC = () => {
       const particlesGeometry = new THREE.BufferGeometry();
       particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const particlesMaterial = new THREE.PointsMaterial({
-        color: 0xffffff,
+        color: 0xfecaca,
         size: 0.065,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.55,
       });
       const particles = new THREE.Points(particlesGeometry, particlesMaterial);
       scene.add(particles);
@@ -73,9 +72,9 @@ export const ThreeCanvas: React.FC = () => {
       const icoGeometry = new THREE.IcosahedronGeometry(4.4, 2);
       const icoWireframe = new THREE.WireframeGeometry(icoGeometry);
       const icoMaterial = new THREE.LineBasicMaterial({
-        color: 0xffffff,
+        color: 0xdc2626,
         transparent: true,
-        opacity: 0.14,
+        opacity: 0.2,
       });
       const geodesic = new THREE.LineSegments(icoWireframe, icoMaterial);
       geodesic.position.set(0, 0, -4);
@@ -83,7 +82,7 @@ export const ThreeCanvas: React.FC = () => {
 
       const ringGeometry = new THREE.TorusGeometry(6.8, 0.014, 8, 120);
       const ringMaterial = new THREE.MeshBasicMaterial({
-        color: 0xffffff,
+        color: 0xfca5a5,
         transparent: true,
         opacity: 0.22,
       });
@@ -195,7 +194,6 @@ function startFallback2D(container: HTMLDivElement, prefersReducedMotion: boolea
   };
   resize();
 
-  // Build geodesic wireframe sphere vertices + edges using Three.js math
   const icoGeo = new THREE.IcosahedronGeometry(4.4, 1);
   const wireGeo = new THREE.WireframeGeometry(icoGeo);
   const posAttr = wireGeo.getAttribute('position');
@@ -213,13 +211,13 @@ function startFallback2D(container: HTMLDivElement, prefersReducedMotion: boolea
   icoGeo.dispose();
   wireGeo.dispose();
 
-  // Stars
-  const stars = Array.from({ length: 240 }, () => ({
+  const stars = Array.from({ length: 240 }, (_, i) => ({
     x: (Math.random() - 0.5) * 32,
     y: (Math.random() - 0.5) * 24,
     z: (Math.random() - 0.5) * 20,
     size: 0.7 + Math.random() * 1.4,
-    alpha: 0.25 + Math.random() * 0.55,
+    alpha: 0.22 + Math.random() * 0.55,
+    crimson: i % 4 === 0,
   }));
 
   let mouseX = 0;
@@ -264,19 +262,25 @@ function startFallback2D(container: HTMLDivElement, prefersReducedMotion: boolea
     mouseX += (targetMouseX - mouseX) * 0.05;
     mouseY += (targetMouseY - mouseY) * 0.05;
 
-    ctx.fillStyle = '#000000';
+    // Rich deep dark-red-to-black ambient background gradient
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+    bgGrad.addColorStop(0, '#0c0204');
+    bgGrad.addColorStop(0.5, '#050102');
+    bgGrad.addColorStop(1, '#020102');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle central radial glow
+    // Velvety dark crimson core nebula behind center
     const grad = ctx.createRadialGradient(
-      width * 0.5 - mouseX * 40,
-      height * 0.48 - mouseY * 30,
+      width * 0.5 - mouseX * 45,
+      height * 0.46 - mouseY * 35,
       20,
       width * 0.5,
       height * 0.5,
-      Math.max(width, height) * 0.55
+      Math.max(width, height) * 0.58
     );
-    grad.addColorStop(0, 'rgba(255, 255, 255, 0.055)');
+    grad.addColorStop(0, 'rgba(153, 27, 27, 0.22)');
+    grad.addColorStop(0.45, 'rgba(69, 10, 10, 0.12)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
@@ -284,20 +288,21 @@ function startFallback2D(container: HTMLDivElement, prefersReducedMotion: boolea
     const fov = Math.min(width, height) * 0.9;
     const camZ = 14 - scrollFactor * 3.5;
 
-    // Draw stars
     for (const s of stars) {
       const [rx, ry, rz] = rotatePt(s.x, s.y, s.z, t * 0.02, t * 0.04 + scrollFactor * 0.8);
       const depth = camZ - rz;
       if (depth <= 1) continue;
       const sx = width * 0.5 + ((rx - mouseX * 0.8) * fov) / depth;
       const sy = height * 0.5 + ((ry - mouseY * 0.6) * fov) / depth;
-      ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+      ctx.fillStyle = s.crimson
+        ? `rgba(248, 113, 113, ${s.alpha})`
+        : `rgba(255, 245, 245, ${s.alpha})`;
       ctx.fillRect(sx, sy, s.size, s.size);
     }
 
-    // Draw wireframe geodesic sphere
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
-    ctx.lineWidth = 0.8;
+    // Wireframe geodesic sphere in subtle ruby-crimson
+    ctx.strokeStyle = 'rgba(220, 38, 38, 0.16)';
+    ctx.lineWidth = 0.85;
     ctx.beginPath();
     const gRx = t * 0.07 + mouseY * 0.25;
     const gRy = t * 0.12 + scrollFactor * 1.6 + mouseX * 0.35;
@@ -312,8 +317,8 @@ function startFallback2D(container: HTMLDivElement, prefersReducedMotion: boolea
     }
     ctx.stroke();
 
-    // Draw outer orbital ring
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+    // Outer orbital ring in warm rose-crimson
+    ctx.strokeStyle = 'rgba(252, 165, 165, 0.2)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     const segments = 96;
@@ -321,7 +326,13 @@ function startFallback2D(container: HTMLDivElement, prefersReducedMotion: boolea
       const a = (i / segments) * Math.PI * 2;
       const rx0 = Math.cos(a) * 6.8;
       const ry0 = Math.sin(a) * 6.8;
-      const [px, py, pz] = rotatePt(rx0, ry0, 0, Math.PI * 0.36 + mouseY * 0.2, t * 0.1 + scrollFactor * 1.2 + mouseX * 0.2);
+      const [px, py, pz] = rotatePt(
+        rx0,
+        ry0,
+        0,
+        Math.PI * 0.36 + mouseY * 0.2,
+        t * 0.1 + scrollFactor * 1.2 + mouseX * 0.2
+      );
       const d = camZ - pz + 4;
       const sx = width * 0.5 + (px * fov) / d;
       const sy = height * 0.5 + (py * fov) / d;

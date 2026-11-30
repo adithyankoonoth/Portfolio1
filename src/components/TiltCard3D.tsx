@@ -12,7 +12,7 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   children,
   className = '',
   maxTilt = 10,
-  glowColor = 'rgba(255, 255, 255, 0.14)',
+  glowColor = 'rgba(185, 28, 28, 0.22)',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -59,10 +59,10 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
         whileHover={{ scale: 1.015 }}
         transition={{ scale: { duration: 0.25, ease: 'easeOut' } }}
         className={`relative h-full rounded-2xl glass-panel transition-colors duration-300 ${
-          isHovered ? 'border-white/40' : ''
+          isHovered ? 'border-red-400/35' : ''
         } ${className}`}
       >
-        {/* Dynamic cursor-tracked specular white glare */}
+        {/* Dynamic cursor-tracked specular crimson-pearl glare */}
         <motion.div
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
@@ -76,10 +76,10 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
           }}
         />
 
-        {/* Subtle top hairline rim */}
+        {/* Subtle top crimson-silver rim */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-red-400/40 to-transparent"
         />
 
         <div className="relative z-10 h-full" style={{ transform: 'translateZ(20px)' }}>

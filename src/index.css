@@ -9,14 +9,17 @@
 
 @layer base {
   html {
-    background-color: #000000;
+    background-color: #030203;
     color: #ffffff;
     font-family: var(--font-sans);
     overflow-x: clip;
   }
 
   body {
-    background-color: #000000;
+    background:
+      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(127, 29, 29, 0.22), transparent),
+      radial-gradient(ellipse 60% 50% at 85% 35%, rgba(69, 10, 10, 0.2), transparent),
+      #030203;
     overflow-x: clip;
   }
 
@@ -24,14 +27,14 @@
     width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: #000000;
+    background: #030203;
   }
   ::-webkit-scrollbar-thumb {
-    background: #404040;
+    background: linear-gradient(180deg, #991b1b 0%, #450a0a 100%);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ffffff;
+    background: #dc2626;
   }
 }
 
@@ -52,30 +55,31 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Monochrome Luxury Smoked Glassmorphism */
+/* Luxury Smoked Crimson-Obsidian Glassmorphism */
 .glass-panel {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.02) 55%,
-    rgba(10, 10, 10, 0.78) 100%
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(127, 29, 29, 0.08) 48%,
+    rgba(8, 2, 3, 0.86) 100%
   );
-  backdrop-filter: blur(22px) saturate(110%);
-  -webkit-backdrop-filter: blur(22px) saturate(110%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  border: 1px solid rgba(248, 113, 113, 0.16);
   box-shadow:
-    0 24px 60px -18px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    0 24px 60px -18px rgba(0, 0, 0, 0.92),
+    0 0 40px -22px rgba(185, 28, 28, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.13);
 }
 
 .glass-pill {
-  background: rgba(8, 8, 8, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(20, 6, 8, 0.78), rgba(6, 3, 4, 0.85));
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(248, 113, 113, 0.2);
   box-shadow:
-    0 12px 32px -8px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 12px 32px -8px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
 }
 
 /* Subtle film grain */
@@ -84,9 +88,9 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* Pure Monochrome Silver-to-White Editorial Gradient */
+/* Expensive Pearl-to-Warm-Crimson-Slate Display Gradient */
 .text-gradient-luxury {
-  background: linear-gradient(135deg, #ffffff 0%, #e5e5e5 45%, #8a8a8a 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f5e6e8 48%, #b87c82 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

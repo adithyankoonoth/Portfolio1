@@ -54,7 +54,7 @@ export const ContactSection: React.FC = () => {
         className="mb-8 flex flex-wrap items-end justify-between gap-4"
       >
         <div>
-          <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
+          <span className="font-mono text-xs tracking-[0.25em] text-red-400 uppercase">
             05 / Connect
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -66,7 +66,7 @@ export const ContactSection: React.FC = () => {
 
       <motion.div
         style={{ scaleX: dividerScale, transformOrigin: 'left' }}
-        className="mb-12 h-px w-full bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+        className="mb-12 h-px w-full bg-gradient-to-r from-red-500/75 via-rose-200/25 to-transparent"
       />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -88,14 +88,14 @@ export const ContactSection: React.FC = () => {
                 </p>
 
                 {/* Copy Email Bar */}
-                <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-white/20 bg-black/70 px-4 py-3">
-                  <span className="truncate font-mono text-xs text-white sm:text-sm">
+                <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-red-400/25 bg-black/70 px-4 py-3">
+                  <span className="truncate font-mono text-xs text-rose-100 sm:text-sm">
                     adithyankoonoth@gmail.com
                   </span>
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 font-mono text-xs font-semibold text-black transition hover:bg-neutral-200"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-red-400/35 bg-gradient-to-r from-red-700 to-red-950 px-3 py-1.5 font-mono text-xs font-semibold text-white transition hover:brightness-115"
                   >
                     {copied ? (
                       <>
@@ -120,13 +120,13 @@ export const ContactSection: React.FC = () => {
                     href={s.href}
                     target={s.href.startsWith('mailto:') ? undefined : '_blank'}
                     rel={s.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                    className="group flex items-center justify-between rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 transition hover:border-white/50 hover:bg-white/10"
+                    className="group flex items-center justify-between rounded-xl border border-red-400/15 bg-red-950/15 px-4 py-3 transition hover:border-red-400/45 hover:bg-red-950/35"
                   >
                     <div>
                       <p className="text-sm font-semibold text-white">{s.label}</p>
                       <p className="font-mono text-[11px] text-neutral-400">{s.handle}</p>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                    <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-red-300" />
                   </a>
                 ))}
               </div>
@@ -158,7 +158,7 @@ export const ContactSection: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ada Lovelace"
-                    className="w-full rounded-xl border border-white/15 bg-black/75 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+                    className="w-full rounded-xl border border-red-400/15 bg-black/75 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-red-400/65 focus:outline-none"
                   />
                 </div>
 
@@ -176,14 +176,14 @@ export const ContactSection: React.FC = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell me about the hardware, AI, or web project you want to build..."
-                    className="w-full resize-none rounded-xl border border-white/15 bg-black/75 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+                    className="w-full resize-none rounded-xl border border-red-400/15 bg-black/75 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-red-400/65 focus:outline-none"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_28px_rgba(255,255,255,0.2)] transition hover:bg-neutral-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-red-400/40 bg-gradient-to-r from-red-700 via-red-800 to-rose-950 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(185,28,28,0.4)] transition hover:brightness-115"
               >
                 <Send className="h-4 w-4" />
                 <span>{sent ? 'Opening Mail Client...' : 'Send Message'}</span>
@@ -199,10 +199,10 @@ export const ContactSection: React.FC = () => {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.7 }}
-        className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-center sm:flex-row sm:text-left"
+        className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-red-400/15 pt-8 text-center sm:flex-row sm:text-left"
       >
         <div className="flex items-center gap-3">
-          <span className="font-hand text-2xl text-white">Adithyan K</span>
+          <span className="font-hand text-2xl text-rose-100">Adithyan K</span>
           <span className="text-neutral-600">·</span>
           <span className="font-mono text-xs text-neutral-400">© 2026</span>
         </div>

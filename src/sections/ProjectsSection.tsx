@@ -30,7 +30,7 @@ export const ProjectsSection: React.FC = () => {
         className="mb-8 flex flex-wrap items-end justify-between gap-4"
       >
         <div>
-          <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
+          <span className="font-mono text-xs tracking-[0.25em] text-red-400 uppercase">
             04 / Selected Works
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -42,7 +42,7 @@ export const ProjectsSection: React.FC = () => {
 
       <motion.div
         style={{ scaleX: dividerScale, transformOrigin: 'left' }}
-        className="mb-12 h-px w-full bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+        className="mb-12 h-px w-full bg-gradient-to-r from-red-500/75 via-rose-200/25 to-transparent"
       />
 
       {/* Featured 2-Column 3D Spotlight */}
@@ -58,13 +58,13 @@ export const ProjectsSection: React.FC = () => {
             <TiltCard3D
               className="p-7 sm:p-8"
               maxTilt={8}
-              glowColor="rgba(255, 255, 255, 0.18)"
+              glowColor="rgba(220, 38, 38, 0.26)"
             >
               <div className="flex h-full flex-col justify-between gap-6">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[11px] text-white">
-                      <Sparkles className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-red-400/30 bg-red-950/45 px-3 py-1 font-mono text-[11px] text-rose-100">
+                      <Sparkles className="h-3 w-3 text-red-400" />
                       {project.fileTag}
                     </span>
                     <span className="font-mono text-xs text-neutral-500">
@@ -76,7 +76,7 @@ export const ProjectsSection: React.FC = () => {
                     {project.title}
                   </h3>
                   {project.subtitle && (
-                    <p className="mt-1 font-mono text-xs text-neutral-400">
+                    <p className="mt-1 font-mono text-xs text-rose-200/70">
                       {project.subtitle}
                     </p>
                   )}
@@ -91,7 +91,7 @@ export const ProjectsSection: React.FC = () => {
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-neutral-300"
+                        className="rounded-md border border-red-400/15 bg-red-950/20 px-2.5 py-1 font-mono text-[11px] text-neutral-300"
                       >
                         {t}
                       </span>
@@ -100,7 +100,7 @@ export const ProjectsSection: React.FC = () => {
 
                   <div className="flex items-center justify-between border-t border-white/10 pt-4">
                     {project.handwrittenNote ? (
-                      <span className="font-hand text-xl text-neutral-300">
+                      <span className="font-hand text-xl text-rose-200/80">
                         {project.handwrittenNote}
                       </span>
                     ) : (
@@ -111,7 +111,7 @@ export const ProjectsSection: React.FC = () => {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono text-xs font-semibold text-black transition hover:bg-neutral-200"
+                      className="group inline-flex items-center gap-1.5 rounded-full border border-red-400/35 bg-gradient-to-r from-red-700 to-red-950 px-4 py-2 font-mono text-xs font-semibold text-white shadow-[0_0_20px_rgba(185,28,28,0.35)] transition hover:brightness-115"
                     >
                       <span>{project.ctaLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -138,8 +138,8 @@ export const ProjectsSection: React.FC = () => {
               <div className="flex h-full flex-col justify-between gap-5">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white">
-                      <Code2 className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-rose-100">
+                      <Code2 className="h-3.5 w-3.5 text-red-400" />
                       {project.fileTag}
                     </span>
                     <span className="font-mono text-xs text-neutral-500">
@@ -161,7 +161,7 @@ export const ProjectsSection: React.FC = () => {
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-white/15 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-neutral-300"
+                        className="rounded-md border border-red-400/15 bg-red-950/20 px-2 py-0.5 font-mono text-[11px] text-neutral-300"
                       >
                         {t}
                       </span>
@@ -170,7 +170,7 @@ export const ProjectsSection: React.FC = () => {
 
                   <div className="flex items-center justify-between border-t border-white/10 pt-3.5">
                     {project.handwrittenNote ? (
-                      <span className="font-hand text-lg text-neutral-300">
+                      <span className="font-hand text-lg text-rose-200/80">
                         {project.handwrittenNote}
                       </span>
                     ) : (
@@ -181,7 +181,7 @@ export const ProjectsSection: React.FC = () => {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1 font-mono text-xs font-semibold text-white transition hover:text-neutral-300"
+                      className="group inline-flex items-center gap-1 font-mono text-xs font-semibold text-rose-200 transition hover:text-white"
                     >
                       <span>{project.ctaLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

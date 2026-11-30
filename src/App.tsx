@@ -34,8 +34,8 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
-      {/* Three.js Monochrome 3D Orbital WebGL Scene */}
+    <div className="relative min-h-screen bg-[#030203] text-white">
+      {/* Dark Crimson-to-Black 3D Orbital Scene */}
       <ThreeCanvas />
       {/* Subtle Film Grain */}
       <div aria-hidden className="noise-overlay pointer-events-none fixed inset-0 z-1" />

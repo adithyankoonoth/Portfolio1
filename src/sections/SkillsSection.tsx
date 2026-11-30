@@ -31,7 +31,7 @@ export const SkillsSection: React.FC = () => {
         className="mb-8 flex flex-wrap items-end justify-between gap-4"
       >
         <div>
-          <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
+          <span className="font-mono text-xs tracking-[0.25em] text-red-400 uppercase">
             02 / Technical Arsenal
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -43,7 +43,7 @@ export const SkillsSection: React.FC = () => {
 
       <motion.div
         style={{ scaleX: dividerScale, transformOrigin: 'left' }}
-        className="mb-10 h-px w-full bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+        className="mb-10 h-px w-full bg-gradient-to-r from-red-500/75 via-rose-200/25 to-transparent"
       />
 
       {/* Category Filter Pills */}
@@ -53,15 +53,15 @@ export const SkillsSection: React.FC = () => {
           onClick={() => setSelected('all')}
           className={`relative rounded-full px-4 py-2 font-mono text-xs transition ${
             selected === 'all'
-              ? 'text-black'
-              : 'border border-white/15 bg-white/[0.03] text-neutral-400 hover:text-white'
+              ? 'text-white'
+              : 'border border-red-400/15 bg-red-950/15 text-neutral-400 hover:text-white'
           }`}
         >
           {selected === 'all' && (
             <motion.span
               layoutId="skill-tab"
               transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-              className="absolute inset-0 -z-10 rounded-full bg-white"
+              className="absolute inset-0 -z-10 rounded-full border border-red-400/40 bg-gradient-to-r from-red-700 to-red-950 shadow-[0_0_20px_rgba(185,28,28,0.4)]"
             />
           )}
           All Domains
@@ -74,15 +74,15 @@ export const SkillsSection: React.FC = () => {
             onClick={() => setSelected(cat.id)}
             className={`relative rounded-full px-4 py-2 font-mono text-xs transition ${
               selected === cat.id
-                ? 'text-black'
-                : 'border border-white/15 bg-white/[0.03] text-neutral-400 hover:text-white'
+                ? 'text-white'
+                : 'border border-red-400/15 bg-red-950/15 text-neutral-400 hover:text-white'
             }`}
           >
             {selected === cat.id && (
               <motion.span
                 layoutId="skill-tab"
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                className="absolute inset-0 -z-10 rounded-full bg-white"
+                className="absolute inset-0 -z-10 rounded-full border border-red-400/40 bg-gradient-to-r from-red-700 to-red-950 shadow-[0_0_20px_rgba(185,28,28,0.4)]"
               />
             )}
             {cat.title}
@@ -90,7 +90,7 @@ export const SkillsSection: React.FC = () => {
         ))}
       </div>
 
-      {/* 3D Glassmorphic Skill Cards with smooth AnimatePresence */}
+      {/* 3D Glassmorphic Skill Cards */}
       <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {filtered.map((category, idx) => (
@@ -108,7 +108,7 @@ export const SkillsSection: React.FC = () => {
                     <h3 className="font-display text-xl font-bold text-white">
                       {category.title}
                     </h3>
-                    <p className="mt-1 font-mono text-xs text-neutral-400">
+                    <p className="mt-1 font-mono text-xs text-rose-200/65">
                       {category.subtitle}
                     </p>
                   </div>
@@ -117,7 +117,7 @@ export const SkillsSection: React.FC = () => {
                     {category.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-neutral-200 transition hover:border-white/50 hover:bg-white/15 hover:text-white"
+                        className="rounded-lg border border-red-400/15 bg-red-950/20 px-3 py-1.5 text-xs font-medium text-neutral-200 transition hover:border-red-400/50 hover:bg-red-900/30 hover:text-white"
                       >
                         {item}
                       </span>

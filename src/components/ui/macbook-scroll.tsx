@@ -79,7 +79,7 @@ export const MacbookScroll = ({
   const sheenBackground = useTransform(
     [sheenX, sheenY],
     ([sx, sy]) =>
-      `radial-gradient(360px circle at ${sx} ${sy}, rgba(255,255,255,0.14), transparent 65%)`,
+      `radial-gradient(380px circle at ${sx} ${sy}, rgba(220,38,38,0.22), rgba(255,255,255,0.06) 35%, transparent 68%)`,
   );
 
   useEffect(() => {
@@ -324,52 +324,49 @@ export const MacbookScroll = ({
                   transform: "rotateX(180deg) translateZ(2px)",
                   backfaceVisibility: "hidden",
                   boxShadow:
-                    "0px 0px 0px 1px rgba(255,255,255,0.22) inset, 0px 30px 80px rgba(0,0,0,0.98)",
+                    "0px 0px 0px 1px rgba(248,113,113,0.22) inset, 0px 30px 80px rgba(0,0,0,0.98)",
                 }}
-                className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#202024] via-[#0d0d10] to-[#050506]"
+                className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#23070b] via-[#0e0305] to-[#040203]"
               >
-                {/* Live cursor-tracked anodized metallic sheen */}
+                {/* Live cursor-tracked crimson-obsidian metallic sheen */}
                 <motion.div
                   aria-hidden
                   style={{ background: sheenBackground }}
                   className="pointer-events-none absolute inset-0"
                 />
 
-                {/* Subtle etched ECE / orbital schematic lines on the obsidian shell */}
+                {/* Subtle etched orbital & PCB schematic lines on the obsidian-garnet shell */}
                 <svg
                   aria-hidden
                   viewBox="0 0 512 352"
                   fill="none"
-                  className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]"
                 >
-                  <circle cx="256" cy="176" r="132" stroke="white" strokeWidth="0.8" strokeDasharray="4 6" />
-                  <circle cx="256" cy="176" r="192" stroke="white" strokeWidth="0.6" />
-                  <path d="M40 72H142L168 98H220" stroke="white" strokeWidth="0.8" />
-                  <path d="M472 280H370L344 254H292" stroke="white" strokeWidth="0.8" />
-                  <circle cx="40" cy="72" r="2.5" fill="white" />
-                  <circle cx="472" cy="280" r="2.5" fill="white" />
+                  <circle cx="256" cy="176" r="132" stroke="#fca5a5" strokeWidth="0.8" strokeDasharray="4 6" />
+                  <circle cx="256" cy="176" r="192" stroke="#dc2626" strokeWidth="0.6" />
+                  <path d="M40 72H142L168 98H220" stroke="#fca5a5" strokeWidth="0.8" />
+                  <path d="M472 280H370L344 254H292" stroke="#fca5a5" strokeWidth="0.8" />
+                  <circle cx="40" cy="72" r="2.5" fill="#ef4444" />
+                  <circle cx="472" cy="280" r="2.5" fill="#ef4444" />
                 </svg>
 
                 {/* CNC chamfered inner rim */}
-                <div className="pointer-events-none absolute inset-3 rounded-xl border border-white/12" />
-                <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/55 to-transparent" />
+                <div className="pointer-events-none absolute inset-3 rounded-xl border border-red-400/15" />
+                <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-red-400/55 to-transparent" />
 
-                {/* Minimal hardware badge & location coordinates on corners */}
-                <span className="pointer-events-none absolute top-6 left-7 font-mono text-[9px] tracking-[0.25em] text-neutral-500 uppercase">
+                {/* Minimal hardware badge & location coordinates on corners (ece · space · ai removed) */}
+                <span className="pointer-events-none absolute top-6 left-7 font-mono text-[9px] tracking-[0.25em] text-rose-200/45 uppercase">
                   SYS // 01
                 </span>
-                <span className="pointer-events-none absolute top-6 right-7 font-mono text-[9px] tracking-[0.22em] text-neutral-500 uppercase">
+                <span className="pointer-events-none absolute top-6 right-7 font-mono text-[9px] tracking-[0.22em] text-rose-200/45 uppercase">
                   10.17° N · 76.34° E
                 </span>
-                <span className="pointer-events-none absolute bottom-6 left-7 -rotate-3 font-hand text-base text-neutral-400">
-                  ece · space · ai
-                </span>
-                <span className="pointer-events-none absolute right-7 bottom-6 font-mono text-[9px] tracking-[0.25em] text-neutral-500 uppercase">
+                <span className="pointer-events-none absolute right-7 bottom-6 font-mono text-[9px] tracking-[0.25em] text-rose-200/45 uppercase">
                   MK-IV
                 </span>
 
                 {/* Front thumb notch accent on bottom lip of closed lid */}
-                <div className="pointer-events-none absolute bottom-1.5 h-1 w-14 rounded-full bg-white/20" />
+                <div className="pointer-events-none absolute bottom-1.5 h-1 w-14 rounded-full bg-red-400/25" />
 
                 <div
                   aria-label={lidLabel}
@@ -380,14 +377,14 @@ export const MacbookScroll = ({
                     .split("")
                     .map((char, idx) => {
                       const tileThemes = [
-                        "bg-white text-black border-neutral-900",
-                        "bg-[#262626] text-white border-white/30",
-                        "bg-[#e5e5e5] text-black border-neutral-900",
-                        "bg-[#0a0a0a] text-white border-white/35",
-                        "bg-[#a3a3a3] text-black border-neutral-900",
-                        "bg-white text-black border-neutral-900",
-                        "bg-[#1f1f1f] text-white border-white/30",
-                        "bg-[#d4d4d4] text-black border-neutral-900",
+                        "bg-white text-black border-black",
+                        "bg-[#1c0609] text-rose-100 border-red-500/35",
+                        "bg-[#f3e8e9] text-black border-black",
+                        "bg-[#090304] text-white border-red-400/35",
+                        "bg-gradient-to-b from-red-700 to-red-950 text-white border-red-400/45",
+                        "bg-white text-black border-black",
+                        "bg-[#160507] text-rose-100 border-red-500/30",
+                        "bg-[#e7d6d8] text-black border-black",
                       ];
                       const theme = tileThemes[idx % tileThemes.length];
                       const tiltDeg = idx % 2 === 0 ? -2 : 2;
@@ -516,7 +513,7 @@ export const MacbookScroll = ({
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
+              exit={{ opacity: 0, y: 4, transition: { duration: 0.15 } }}
               transition={{ duration: 0.5, ease: "easeOut" }}
               className="pointer-events-none fixed bottom-10 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-2"
             >

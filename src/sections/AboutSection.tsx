@@ -30,7 +30,7 @@ export const AboutSection: React.FC = () => {
         className="mb-10 flex flex-wrap items-end justify-between gap-4"
       >
         <div>
-          <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
+          <span className="font-mono text-xs tracking-[0.25em] text-red-400 uppercase">
             01 / Manifesto
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -40,10 +40,10 @@ export const AboutSection: React.FC = () => {
         <HandwrittenNote text="scroll to illuminate ↓" rotate={-3} />
       </motion.div>
 
-      {/* Scroll-drawn hairline divider */}
+      {/* Scroll-drawn crimson-to-transparent hairline divider */}
       <motion.div
         style={{ scaleX: dividerScale, transformOrigin: 'left' }}
-        className="mb-10 h-px w-full bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+        className="mb-10 h-px w-full bg-gradient-to-r from-red-500/75 via-rose-200/25 to-transparent"
       />
 
       {/* Scroll-Triggered Word-by-Word Highlighting */}
@@ -88,8 +88,8 @@ export const AboutSection: React.FC = () => {
           <TiltCard3D className="p-7 sm:p-8" maxTilt={6}>
             <div className="flex h-full flex-col justify-between gap-6">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 font-mono text-xs text-neutral-200">
-                  <Compass className="h-3.5 w-3.5" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-red-400/25 bg-red-950/35 px-3 py-1 font-mono text-xs text-rose-100">
+                  <Compass className="h-3.5 w-3.5 text-red-400" />
                   <span>Engineering Philosophy</span>
                 </div>
                 {PROFILE.aboutParagraphs.map((para, idx) => (
@@ -101,11 +101,11 @@ export const AboutSection: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-6 border-t border-white/10 pt-5 font-mono text-xs text-neutral-400">
                 <span className="inline-flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-white" />
+                  <Layers className="h-4 w-4 text-red-400" />
                   SCMS School of Engineering &amp; Technology
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <Radio className="h-4 w-4 text-white" />
+                  <Radio className="h-4 w-4 text-red-400" />
                   Keralam, India
                 </span>
               </div>
@@ -113,7 +113,7 @@ export const AboutSection: React.FC = () => {
           </TiltCard3D>
         </motion.div>
 
-        {/* Stats 2x2 Bento with smooth parallax drift */}
+        {/* Stats 2x2 Bento */}
         <motion.div
           style={{ y: statsY }}
           className="grid grid-cols-2 gap-4 lg:col-span-5"
@@ -128,7 +128,7 @@ export const AboutSection: React.FC = () => {
             >
               <TiltCard3D className="p-6" maxTilt={10}>
                 <div className="flex h-full flex-col justify-between gap-3">
-                  <span className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+                  <span className="font-display text-4xl font-extrabold text-gradient-luxury sm:text-5xl">
                     {stat.value}
                   </span>
                   <span className="font-mono text-xs leading-snug text-neutral-400">
