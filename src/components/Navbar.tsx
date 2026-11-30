@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useScroll } from 'motion/react';
+import { motion } from 'motion/react';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -12,7 +12,6 @@ const NAV_ITEMS = [
 export const Navbar: React.FC = () => {
   const [active, setActive] = useState<string>('');
   const [scrolledPastLaptop, setScrolledPastLaptop] = useState(false);
-  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -21,7 +20,7 @@ export const Navbar: React.FC = () => {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (window.scrollY < 900) {
+        if (window.scrollY < window.innerHeight * 2.2) {
           setActive('');
           return;
         }
@@ -35,8 +34,9 @@ export const Navbar: React.FC = () => {
     );
 
     const onScroll = () => {
-      setScrolledPastLaptop(window.scrollY > 120);
-      if (window.scrollY < 900) {
+      const threshold = window.innerHeight * 2.2;
+      setScrolledPastLaptop(window.scrollY > window.innerHeight * 1.4);
+      if (window.scrollY < threshold) {
         setActive('');
       }
     };
@@ -56,21 +56,15 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <>
-      <motion.div
-        style={{ scaleX: scrollYProgress, transformOrigin: '0%' }}
-        className="fixed top-0 right-0 left-0 z-50 h-[2px] bg-white"
-      />
-
-      <motion.header
+    <motion.header
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-4 right-0 left-0 z-40 mx-auto flex max-w-5xl items-center justify-between px-4"
       >
         <nav
-          className={`glass-pill flex w-full items-center justify-between rounded-full px-3 py-2 transition-all duration-300 sm:px-5 ${
-            scrolledPastLaptop ? 'border-white/25' : 'border-white/15'
+          className={`glass-pill flex w-full items-center justify-between rounded-full px-3 py-2 transition-all duration-500 sm:px-5 ${
+            scrolledPastLaptop ? 'border-white/30 bg-black/85' : 'border-white/15'
           }`}
         >
           <a
@@ -123,6 +117,5 @@ export const Navbar: React.FC = () => {
           </button>
         </nav>
       </motion.header>
-    </>
   );
 };

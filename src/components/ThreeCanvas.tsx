@@ -1,14 +1,37 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 export const ThreeCanvas: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      const probeCanvas = document.createElement('canvas');
+      const gl =
+        probeCanvas.getContext('webgl2', { antialias: true }) ||
+        probeCanvas.getContext('webgl', { antialias: true });
+      if (!gl) {
+        setWebglFailed(true);
+        return;
+      }
+      renderer = new THREE.WebGLRenderer({
+        canvas: probeCanvas,
+        context: gl,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      setWebglFailed(true);
+      return;
+    }
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x000000, 0.032);
@@ -21,11 +44,6 @@ export const ThreeCanvas: React.FC = () => {
     );
     camera.position.z = 16;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 1);
@@ -44,9 +62,9 @@ export const ThreeCanvas: React.FC = () => {
     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particlesMaterial = new THREE.PointsMaterial({
       color: 0xffffff,
-      size: 0.06,
+      size: 0.065,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.65,
     });
     const particles = new THREE.Points(particlesGeometry, particlesMaterial);
     scene.add(particles);
@@ -57,7 +75,7 @@ export const ThreeCanvas: React.FC = () => {
     const icoMaterial = new THREE.LineBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.09,
+      opacity: 0.14,
     });
     const geodesic = new THREE.LineSegments(icoWireframe, icoMaterial);
     geodesic.position.set(0, 0, -4);
@@ -68,7 +86,7 @@ export const ThreeCanvas: React.FC = () => {
     const ringMaterial = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.22,
     });
     const ring = new THREE.Mesh(ringGeometry, ringMaterial);
     ring.rotation.x = Math.PI * 0.36;
@@ -116,7 +134,6 @@ export const ThreeCanvas: React.FC = () => {
 
         ring.rotation.z = elapsed * 0.12 + scrollFactor * 1.8;
 
-        // Smooth camera parallax toward cursor + subtle zoom on scroll
         camera.position.x += (mouseX * 1.4 - camera.position.x) * 0.035;
         camera.position.y += (-mouseY * 1.1 - camera.position.y) * 0.035;
         camera.position.z += (16 - scrollFactor * 5.5 - camera.position.z) * 0.05;
@@ -146,6 +163,20 @@ export const ThreeCanvas: React.FC = () => {
       }
     };
   }, []);
+
+  if (webglFailed) {
+    return (
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 bg-black"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.06) 0%, transparent 55%), radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 48px 48px',
+        }}
+      />
+    );
+  }
 
   return (
     <div

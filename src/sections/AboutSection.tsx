@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { Compass, Layers, Radio } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { ScrollRevealText } from '../components/ScrollRevealText';
@@ -7,9 +7,28 @@ import { TiltCard3D } from '../components/TiltCard3D';
 import { HandwrittenNote } from '../components/HandwrittenNote';
 
 export const AboutSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const dividerScale = useTransform(scrollYProgress, [0.05, 0.35], [0, 1]);
+  const statsY = useTransform(scrollYProgress, [0.2, 0.85], [32, -24]);
+
   return (
-    <section id="about" className="relative z-10 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative z-10 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-10 flex flex-wrap items-end justify-between gap-4"
+      >
         <div>
           <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
             01 / Manifesto
@@ -19,10 +38,22 @@ export const AboutSection: React.FC = () => {
           </h2>
         </div>
         <HandwrittenNote text="scroll to illuminate ↓" rotate={-3} />
-      </div>
+      </motion.div>
+
+      {/* Scroll-drawn hairline divider */}
+      <motion.div
+        style={{ scaleX: dividerScale, transformOrigin: 'left' }}
+        className="mb-10 h-px w-full bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+      />
 
       {/* Scroll-Triggered Word-by-Word Highlighting */}
-      <div className="glass-panel mb-12 rounded-3xl p-7 sm:p-12">
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7 }}
+        className="glass-panel mb-12 rounded-3xl p-7 sm:p-12"
+      >
         <ScrollRevealText
           text={PROFILE.manifesto}
           highlightWords={[
@@ -40,15 +71,15 @@ export const AboutSection: React.FC = () => {
           ]}
           className="font-display text-2xl font-medium tracking-tight sm:text-4xl lg:text-[2.6rem]"
         />
-      </div>
+      </motion.div>
 
-      {/* Bento Grid */}
+      {/* Bento Grid with subtle parallax offset */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65 }}
           className="lg:col-span-7"
         >
           <TiltCard3D className="p-7 sm:p-8" maxTilt={6}>
@@ -79,13 +110,16 @@ export const AboutSection: React.FC = () => {
           </TiltCard3D>
         </motion.div>
 
-        {/* Stats 2x2 Bento */}
-        <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+        {/* Stats 2x2 Bento with smooth parallax drift */}
+        <motion.div
+          style={{ y: statsY }}
+          className="grid grid-cols-2 gap-4 lg:col-span-5"
+        >
           {PROFILE.stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
             >
@@ -101,7 +135,7 @@ export const AboutSection: React.FC = () => {
               </TiltCard3D>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

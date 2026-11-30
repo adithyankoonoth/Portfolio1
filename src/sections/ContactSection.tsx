@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
 import { SOCIALS } from '../data/portfolio';
 import { TiltCard3D } from '../components/TiltCard3D';
@@ -10,6 +10,13 @@ export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end end'],
+  });
+  const dividerScale = useTransform(scrollYProgress, [0.05, 0.35], [0, 1]);
 
   const copyEmail = async () => {
     try {
@@ -35,10 +42,17 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       className="relative z-10 mx-auto max-w-6xl px-5 pt-24 pb-16 sm:px-8 sm:pt-28"
     >
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-8 flex flex-wrap items-end justify-between gap-4"
+      >
         <div>
           <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
             05 / Connect
@@ -48,15 +62,20 @@ export const ContactSection: React.FC = () => {
           </h2>
         </div>
         <HandwrittenNote text="always up for wild ideas" rotate={-3} />
-      </div>
+      </motion.div>
+
+      <motion.div
+        style={{ scaleX: dividerScale, transformOrigin: 'left' }}
+        className="mb-12 h-px w-full bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+      />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Info & Socials */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
           <TiltCard3D className="p-7 sm:p-8" maxTilt={6}>
@@ -117,10 +136,10 @@ export const ContactSection: React.FC = () => {
 
         {/* Right Interactive Form */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
           <TiltCard3D className="p-7 sm:p-8" maxTilt={6}>
@@ -175,7 +194,13 @@ export const ContactSection: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-center sm:flex-row sm:text-left">
+      <motion.footer
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.7 }}
+        className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-center sm:flex-row sm:text-left"
+      >
         <div className="flex items-center gap-3">
           <span className="font-hand text-2xl text-white">Adithyan K</span>
           <span className="text-neutral-600">·</span>
@@ -185,7 +210,7 @@ export const ContactSection: React.FC = () => {
         <p className="font-mono text-xs text-neutral-400">
           Made with ☕ in Keralam
         </p>
-      </footer>
+      </motion.footer>
     </section>
   );
 };

@@ -4,7 +4,6 @@ import { ThreeCanvas } from './components/ThreeCanvas';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { MacbookScroll } from './components/ui/macbook-scroll';
-import { MacbookScreenPreview } from './components/MacbookScreenPreview';
 import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { SkillsSection } from './sections/SkillsSection';
@@ -45,28 +44,17 @@ export function App() {
       <Navbar />
 
       <main className="relative z-10">
-        {/* Closed MacBook ("ADITHYAN" on lid) -> Opens & Zooms Fullscreen on Scroll */}
+        {/* Closed MacBook ("ADITHYAN" on lid) -> Opens cleanly -> Screen expands seamlessly into main Hero page */}
         <div className="w-full overflow-x-clip">
           <MacbookScroll
             startClosed
-            lidLabel="ADITHYAN"
+            lidLabel="Adithyan"
             showGradient={false}
-            title={
-              <span className="flex flex-col items-center gap-2">
-                <span className="font-mono text-xs tracking-[0.35em] text-neutral-400 uppercase">
-                  Scroll to unlock workspace
-                </span>
-                <span className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-                  Adithyan K
-                </span>
-              </span>
-            }
-            screenContent={<MacbookScreenPreview />}
+            screenContent={<HeroSection />}
           />
         </div>
 
-        {/* Fullscreen Monochrome Portfolio Experience */}
-        <HeroSection />
+        {/* Continuous Scroll into Lower Portfolio Sections */}
         <AboutSection />
         <SkillsSection />
         <ExperienceSection />

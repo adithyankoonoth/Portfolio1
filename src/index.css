@@ -12,12 +12,12 @@
     background-color: #000000;
     color: #ffffff;
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: #000000;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::-webkit-scrollbar {

@@ -1,20 +1,34 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, Code2, Sparkles } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import { TiltCard3D } from '../components/TiltCard3D';
 import { HandwrittenNote } from '../components/HandwrittenNote';
 
 export const ProjectsSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const dividerScale = useTransform(scrollYProgress, [0.04, 0.28], [0, 1]);
+
   const featured = PROJECTS.filter((p) => p.featured);
   const others = PROJECTS.filter((p) => !p.featured);
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       className="relative z-10 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28"
     >
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-8 flex flex-wrap items-end justify-between gap-4"
+      >
         <div>
           <span className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
             04 / Selected Works
@@ -24,17 +38,22 @@ export const ProjectsSection: React.FC = () => {
           </h2>
         </div>
         <HandwrittenNote text="some of my favorite builds ↓" rotate={3} />
-      </div>
+      </motion.div>
+
+      <motion.div
+        style={{ scaleX: dividerScale, transformOrigin: 'left' }}
+        className="mb-12 h-px w-full bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+      />
 
       {/* Featured 2-Column 3D Spotlight */}
-      <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2 [perspective:1200px]">
         {featured.map((project, idx) => (
           <motion.div
             key={project.index}
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 36, rotateX: 8 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: idx * 0.1 }}
+            transition={{ duration: 0.7, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
             <TiltCard3D
               className="p-7 sm:p-8"
@@ -106,14 +125,14 @@ export const ProjectsSection: React.FC = () => {
       </div>
 
       {/* Remaining Projects Grid */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 [perspective:1200px]">
         {others.map((project, idx) => (
           <motion.div
             key={project.index}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: idx * 0.06 }}
+            transition={{ duration: 0.6, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
           >
             <TiltCard3D className="p-6" maxTilt={9}>
               <div className="flex h-full flex-col justify-between gap-5">

@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
   type MotionValue,
   motion,
   useReducedMotion,
@@ -49,94 +50,161 @@ export const MacbookScroll = ({
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
   });
 
-  const [isMobile, setIsMobile] = useState(false);
+  const [viewport, setViewport] = useState({ width: 1280, height: 800 });
+  const [showScrollHint, setShowScrollHint] = useState(false);
 
   useEffect(() => {
-    const check = () => {
-      setIsMobile(window.innerWidth < 768);
+    const update = () => {
+      setViewport({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
     };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
   }, []);
 
-  const scaleX = useTransform(
-    scrollYProgress,
-    startClosed ? [0, 0.25, 0.58, 0.88] : [0, 0.3],
-    shouldReduceMotion
-      ? [1, 1, 1, 1]
-      : startClosed
-        ? [1, 1.05, isMobile ? 1.15 : 1.55, isMobile ? 1.45 : 2.75]
-        : [1.2, isMobile ? 1 : 1.5],
-  );
-  const scaleY = useTransform(
-    scrollYProgress,
-    startClosed ? [0, 0.25, 0.58, 0.88] : [0, 0.3],
-    shouldReduceMotion
-      ? [1, 1, 1, 1]
-      : startClosed
-        ? [1, 1.05, isMobile ? 1.15 : 1.55, isMobile ? 1.45 : 2.75]
-        : [0.6, isMobile ? 1 : 1.5],
-  );
-  const translate = useTransform(
-    scrollYProgress,
-    startClosed ? [0, 0.35, 0.85] : [0, 1],
-    shouldReduceMotion
-      ? [0, 0, 0]
-      : startClosed
-        ? [0, 140, 680]
-        : [0, 1500],
-  );
-  const rotate = useTransform(
-    scrollYProgress,
-    startClosed ? [0, 0.08, 0.38] : [0.1, 0.12, 0.3],
-    shouldReduceMotion
-      ? [0, 0, 0]
-      : startClosed
-        ? [-172, -165, 0]
-        : [-28, -28, 0],
-  );
-  const laptopShiftY = useTransform(
-    scrollYProgress,
-    [0, 0.38],
-    shouldReduceMotion ? [0, 0] : [-150, 30],
-  );
-  const textTransform = useTransform(
-    scrollYProgress,
-    [0, 0.28],
-    shouldReduceMotion ? [0, 0] : [0, 80],
-  );
-  const textOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.18],
-    shouldReduceMotion ? [1, 1] : [1, 0],
-  );
-  const baseOpacity = useTransform(
-    scrollYProgress,
-    [0.45, 0.72],
-    shouldReduceMotion ? [1, 1] : [1, 0],
+  useEffect(() => {
+    if (!startClosed) return;
+    let timer: number | undefined;
+
+    const scheduleHint = () => {
+      window.clearTimeout(timer);
+      if (window.scrollY < 40) {
+        timer = window.setTimeout(() => {
+          if (window.scrollY < 40) {
+            setShowScrollHint(true);
+          }
+        }, 3000);
+      }
+    };
+
+    const onScroll = () => {
+      if (window.scrollY >= 40) {
+        setShowScrollHint(false);
+        window.clearTimeout(timer);
+      } else {
+        scheduleHint();
+      }
+    };
+
+    scheduleHint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [startClosed]);
+
+  const isMobile = viewport.width < 640;
+  const laptopResponsiveScale = isMobile
+    ? Math.min(0.66, (viewport.width - 28) / 520)
+    : Math.min(1, (viewport.width - 72) / 560);
+
+  // Base chassis dimensions (32rem = 512px, 22rem = 352px)
+  const baseW = 512 * laptopResponsiveScale;
+  const baseH = 352 * laptopResponsiveScale;
+  const innerScreenW = 496 * laptopResponsiveScale;
+  const innerScreenH = 336 * laptopResponsiveScale;
+
+  // Inner content fits inside the laptop screen cleanly, then scales up to 1.0 at fullscreen
+  const initialContentScale = Math.min(
+    innerScreenW / viewport.width,
+    innerScreenH / viewport.height,
   );
 
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        "flex shrink-0 transform flex-col items-center justify-start [perspective:1200px]",
-        startClosed
-          ? "min-h-[250vh] scale-[0.58] py-16 sm:scale-75 md:scale-100 md:py-24"
-          : "min-h-[200vh] scale-[0.35] py-0 sm:scale-50 md:scale-100 md:py-80",
-      )}
-    >
-      <div className="sticky top-12 flex flex-col items-center justify-center sm:top-16">
+  // Phase 1 (0 -> 0.36): Lid opens smoothly (-180deg -> 0deg) while locked to top hinge of base
+  const rotate = useTransform(
+    scrollYProgress,
+    startClosed ? [0, 0.04, 0.36] : [0.1, 0.12, 0.3],
+    startClosed ? [-180, -176, 0] : [-28, -28, 0],
+  );
+
+  // Phase 2 (0.38 -> 0.85): Screen box expands smoothly from laptop screen dimensions to exact 100vw x 100vh
+  const screenBoxW = useTransform(
+    scrollYProgress,
+    [0, 0.38, 0.85],
+    [baseW, baseW, viewport.width],
+  );
+  const screenBoxH = useTransform(
+    scrollYProgress,
+    [0, 0.38, 0.85],
+    [baseH, baseH, viewport.height],
+  );
+  const screenPadding = useTransform(
+    scrollYProgress,
+    [0, 0.38, 0.78],
+    [8 * laptopResponsiveScale, 8 * laptopResponsiveScale, 0],
+  );
+  const screenRadius = useTransform(
+    scrollYProgress,
+    [0, 0.38, 0.8],
+    [16 * laptopResponsiveScale, 16 * laptopResponsiveScale, 0],
+  );
+  const contentScale = useTransform(
+    scrollYProgress,
+    [0, 0.38, 0.85],
+    [initialContentScale, initialContentScale, 1],
+  );
+
+  // Position the assembly vertically:
+  // - At 0 (closed): shift up by -baseH*0.5 so the closed laptop sits dead center in viewport
+  // - At 0.38 (open): shift down to +16px so lid + keyboard fit balanced together
+  // - At 0.85 (fullscreen): center the expanded screen
+  const assemblyY = useTransform(
+    scrollYProgress,
+    [0, 0.36, 0.85],
+    [-baseH * 0.48, 16, viewport.height * 0.5],
+  );
+
+  // Shift lid center down to viewport center during fullscreen expansion
+  const lidY = useTransform(
+    scrollYProgress,
+    [0, 0.38, 0.85],
+    [0, 0, -viewport.height * 0.5 + baseH * 0.5],
+  );
+
+  const textTransform = useTransform(
+    scrollYProgress,
+    [0, 0.2],
+    shouldReduceMotion ? [0, 0] : [0, -32],
+  );
+  const textOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
+
+  const baseOpacity = useTransform(scrollYProgress, [0.38, 0.62], [1, 0]);
+  const baseY = useTransform(
+    scrollYProgress,
+    [0.38, 0.68],
+    shouldReduceMotion ? [0, 0] : [0, 120],
+  );
+  const bezelGlowOpacity = useTransform(scrollYProgress, [0.65, 0.84], [1, 0]);
+
+  // Classic Aceternity props kept for external compatibility
+  const legacyScaleX = useTransform(
+    scrollYProgress,
+    [0, 0.3],
+    [1.2, isMobile ? 1 : 1.5],
+  );
+  const legacyScaleY = useTransform(
+    scrollYProgress,
+    [0, 0.3],
+    [0.6, isMobile ? 1 : 1.5],
+  );
+  const legacyTranslate = useTransform(scrollYProgress, [0, 1], [0, 1500]);
+
+  if (!startClosed) {
+    return (
+      <div
+        ref={ref}
+        className="flex min-h-[200vh] shrink-0 scale-[0.35] transform flex-col items-center justify-start py-0 [perspective:800px] sm:scale-50 md:scale-100 md:py-80"
+      >
         <motion.h2
-          style={{
-            translateY: textTransform,
-            opacity: textOpacity,
-          }}
-          className="mb-10 text-center text-2xl font-bold text-neutral-800 sm:mb-14 sm:text-3xl dark:text-white"
+          style={{ translateY: textTransform, opacity: textOpacity }}
+          className="mb-20 text-center text-3xl font-bold text-neutral-800 dark:text-white"
         >
           {title || (
             <span>
@@ -144,49 +212,248 @@ export const MacbookScroll = ({
             </span>
           )}
         </motion.h2>
-        <motion.div
-          style={startClosed ? { y: laptopShiftY } : undefined}
-          className="flex flex-col items-center justify-center [perspective:1200px]"
-        >
-          {/* Lid */}
-          <Lid
-            src={src}
-            lidLabel={lidLabel}
-            screenContent={screenContent}
-            startClosed={startClosed}
-            scaleX={scaleX}
-            scaleY={scaleY}
-            rotate={rotate}
-            translate={translate}
-          />
-          {/* Base area */}
+        <Lid
+          src={src}
+          scaleX={legacyScaleX}
+          scaleY={legacyScaleY}
+          rotate={rotate}
+          translate={legacyTranslate}
+        />
+        <div className="relative -z-10 h-[22rem] w-[32rem] overflow-hidden rounded-2xl bg-gray-200 dark:bg-[#272729]">
+          <div className="relative h-10 w-full">
+            <div className="absolute inset-x-0 mx-auto h-4 w-[80%] bg-[#050505]" />
+          </div>
+          <div className="relative flex">
+            <div className="mx-auto h-full w-[10%] overflow-hidden">
+              <SpeakerGrid />
+            </div>
+            <div className="mx-auto h-full w-[80%]">
+              <Keypad />
+            </div>
+            <div className="mx-auto h-full w-[10%] overflow-hidden">
+              <SpeakerGrid />
+            </div>
+          </div>
+          <Trackpad />
+          <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-tl-3xl rounded-tr-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
+          {showGradient && (
+            <div className="absolute inset-x-0 bottom-0 z-50 h-40 w-full bg-gradient-to-t from-white via-white to-transparent dark:from-black dark:via-black" />
+          )}
+          {badge && <div className="absolute bottom-4 left-4">{badge}</div>}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={ref} className="relative h-[320vh] w-full shrink-0">
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+        {/* Optional top prompt if provided */}
+        {title && (
           <motion.div
-            style={startClosed ? { opacity: baseOpacity } : undefined}
-            className="relative -z-10 h-[22rem] w-[32rem] overflow-hidden rounded-2xl border border-white/10 bg-gray-200 dark:bg-[#171717]"
+            style={{ y: textTransform, opacity: textOpacity }}
+            className="pointer-events-none absolute top-20 z-40 flex flex-col items-center text-center sm:top-24"
           >
-            {/* above keyboard bar */}
-            <div className="relative h-10 w-full">
-              <div className="absolute inset-x-0 mx-auto h-4 w-[80%] bg-[#050505]" />
+            {title}
+          </motion.div>
+        )}
+
+        {/* Continuous Laptop -> Fullscreen Stage */}
+        <motion.div
+          style={{ y: assemblyY }}
+          className="relative flex flex-col items-center justify-center"
+        >
+          {/* LID WRAPPER: explicit z-30 so closed lid ALWAYS sits on top of the z-10 keyboard base */}
+          <div className="relative z-30 flex items-end justify-center [perspective:1400px]">
+            <motion.div
+              style={{
+                width: screenBoxW,
+                height: screenBoxH,
+                padding: screenPadding,
+                borderRadius: screenRadius,
+                rotateX: rotate,
+                y: lidY,
+                transformStyle: "preserve-3d",
+                transformOrigin: "bottom center",
+              }}
+              className="relative bg-[#0c0c0e] shadow-[0_30px_90px_rgba(0,0,0,0.95)]"
+            >
+              {/* Outer Lid Back Face (visible when closed at -180deg -> faces viewer upright) */}
+              <div
+                style={{
+                  transform: "rotateX(180deg) translateZ(2px)",
+                  backfaceVisibility: "hidden",
+                  boxShadow:
+                    "0px 0px 0px 1px rgba(255,255,255,0.22) inset, 0px 30px 80px rgba(0,0,0,0.98)",
+                }}
+                className="absolute inset-0 flex flex-col items-center justify-start rounded-2xl bg-gradient-to-b from-[#1e1e22] via-[#0c0c0e] to-[#050506] pt-9 sm:pt-11"
+              >
+                <div className="pointer-events-none absolute inset-3 rounded-xl border border-white/10" />
+                <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+                {/* Front thumb notch accent on bottom lip of closed lid */}
+                <div className="pointer-events-none absolute bottom-1.5 h-1 w-14 rounded-full bg-white/15" />
+
+                <div
+                  aria-label={lidLabel}
+                  className="relative z-10 flex items-center justify-center gap-1.5 px-4 sm:gap-2"
+                >
+                  {lidLabel
+                    .toUpperCase()
+                    .split("")
+                    .map((char, idx) => {
+                      const tileThemes = [
+                        "bg-white text-black border-neutral-900",
+                        "bg-[#262626] text-white border-white/30",
+                        "bg-[#e5e5e5] text-black border-neutral-900",
+                        "bg-[#0a0a0a] text-white border-white/35",
+                        "bg-[#a3a3a3] text-black border-neutral-900",
+                        "bg-white text-black border-neutral-900",
+                        "bg-[#1f1f1f] text-white border-white/30",
+                        "bg-[#d4d4d4] text-black border-neutral-900",
+                      ];
+                      const theme = tileThemes[idx % tileThemes.length];
+                      return (
+                        <motion.span
+                          key={`${char}-${idx}`}
+                          initial={
+                            shouldReduceMotion
+                              ? undefined
+                              : { opacity: 0, y: -8 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.35,
+                            delay: idx * 0.04,
+                            ease: "easeOut",
+                          }}
+                          whileHover={
+                            shouldReduceMotion ? undefined : { y: -3 }
+                          }
+                          style={{
+                            boxShadow: "2px 4px 0px #000000",
+                          }}
+                          className={cn(
+                            "flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] font-sans text-base font-extrabold tracking-tight select-none sm:h-11 sm:w-11 sm:text-xl",
+                            theme,
+                          )}
+                        >
+                          {char}
+                        </motion.span>
+                      );
+                    })}
+                </div>
+              </div>
+
+              {/* Inner Screen Face (visible as lid opens & expands seamlessly into the main page) */}
+              <motion.div
+                style={{
+                  backfaceVisibility: "hidden",
+                  borderRadius: screenRadius,
+                }}
+                className="relative flex h-full w-full items-center justify-center overflow-hidden bg-black"
+              >
+                {/* Subtle bezel hairline & webcam dot that fade away at fullscreen */}
+                <motion.div
+                  style={{ opacity: bezelGlowOpacity }}
+                  className="pointer-events-none absolute inset-0 z-30 rounded-[inherit] border border-white/20"
+                >
+                  <div className="absolute top-1.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-white/25 bg-neutral-900" />
+                </motion.div>
+
+                {/* Live 1:1 Hero Page scaled smoothly from laptop screen size up to 1.0 fullscreen */}
+                {screenContent ? (
+                  <motion.div
+                    style={{
+                      width: viewport.width,
+                      height: viewport.height,
+                      scale: contentScale,
+                      transformOrigin: "center center",
+                    }}
+                    className="flex shrink-0 items-center justify-center"
+                  >
+                    {screenContent}
+                  </motion.div>
+                ) : (
+                  <img
+                    src={src as string}
+                    alt="Portfolio screen"
+                    className="h-full w-full object-cover object-left-top"
+                  />
+                )}
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Precision Hinge Cylinder Seam at exact lid-to-base edge */}
+          <motion.div
+            style={{
+              opacity: baseOpacity,
+              scale: laptopResponsiveScale,
+            }}
+            className="relative z-20 -my-[2px] h-[5px] w-[26rem] origin-top rounded-full bg-gradient-to-b from-neutral-500 via-neutral-900 to-black shadow-[0_1px_6px_rgba(255,255,255,0.16)]"
+          />
+
+          {/* Keyboard Base (z-10, directly beneath the closed lid) */}
+          <motion.div
+            style={{
+              opacity: baseOpacity,
+              y: baseY,
+              width: baseW,
+              height: baseH,
+            }}
+            className="relative z-10 flex items-start justify-center overflow-hidden"
+          >
+            <div
+              style={{
+                transform: `scale(${laptopResponsiveScale})`,
+                transformOrigin: "top center",
+              }}
+              className="relative h-[22rem] w-[32rem] shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#1e1e20] via-[#131315] to-[#0b0b0d] shadow-[0_35px_90px_-15px_rgba(0,0,0,0.95)]"
+            >
+              <div className="relative h-10 w-full">
+                <div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b-sm bg-[#050505]" />
+              </div>
+              <div className="relative flex">
+                <div className="mx-auto h-full w-[10%] overflow-hidden">
+                  <SpeakerGrid />
+                </div>
+                <div className="mx-auto h-full w-[80%]">
+                  <Keypad />
+                </div>
+                <div className="mx-auto h-full w-[10%] overflow-hidden">
+                  <SpeakerGrid />
+                </div>
+              </div>
+              <Trackpad />
+              <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-tl-3xl rounded-tr-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
+              {badge && <div className="absolute bottom-4 left-4">{badge}</div>}
             </div>
-            <div className="relative flex">
-              <div className="mx-auto h-full w-[10%] overflow-hidden">
-                <SpeakerGrid />
-              </div>
-              <div className="mx-auto h-full w-[80%]">
-                <Keypad />
-              </div>
-              <div className="mx-auto h-full w-[10%] overflow-hidden">
-                <SpeakerGrid />
-              </div>
-            </div>
-            <Trackpad />
-            <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-tl-3xl rounded-tr-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
-            {showGradient && (
-              <div className="absolute inset-x-0 bottom-0 z-50 h-40 w-full bg-gradient-to-t from-white via-white to-transparent dark:from-black dark:via-black"></div>
-            )}
-            {badge && <div className="absolute bottom-4 left-4">{badge}</div>}
           </motion.div>
         </motion.div>
+
+        {/* Delayed scroll cue (only appears if user stays > 3s on closed laptop) */}
+        <AnimatePresence>
+          {showScrollHint && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="pointer-events-none fixed bottom-10 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-2"
+            >
+              <span className="font-mono text-[11px] tracking-[0.32em] text-neutral-400 uppercase">
+                Scroll
+              </span>
+              <motion.span
+                animate={shouldReduceMotion ? undefined : { y: [0, 6, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                className="text-base text-white"
+              >
+                ↓
+              </motion.span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
@@ -198,44 +465,34 @@ export const Lid = ({
   rotate,
   translate,
   src,
-  lidLabel = "ADITHYAN",
-  screenContent,
-  startClosed = true,
 }: {
   scaleX: MotionValue<number>;
   scaleY: MotionValue<number>;
   rotate: MotionValue<number>;
   translate: MotionValue<number>;
   src?: string;
-  lidLabel?: string;
-  screenContent?: React.ReactNode;
-  startClosed?: boolean;
 }) => {
   return (
-    <div className="relative [perspective:1200px]">
-      {!startClosed && (
+    <div className="relative [perspective:800px]">
+      <div
+        style={{
+          transform: "perspective(800px) rotateX(-25deg) translateZ(0px)",
+          transformOrigin: "bottom",
+          transformStyle: "preserve-3d",
+        }}
+        className="relative h-[12rem] w-[32rem] rounded-2xl bg-[#010101] p-2"
+      >
         <div
           style={{
-            transform: "perspective(800px) rotateX(-25deg) translateZ(0px)",
-            transformOrigin: "bottom",
-            transformStyle: "preserve-3d",
+            boxShadow: "0px 2px 0px 2px #171717 inset",
           }}
-          className="relative h-[12rem] w-[32rem] rounded-2xl bg-[#010101] p-2"
+          className="absolute inset-0 flex items-center justify-center rounded-lg bg-[#010101]"
         >
-          <div
-            style={{
-              boxShadow: "0px 2px 0px 2px #171717 inset",
-            }}
-            className="absolute inset-0 flex items-center justify-center rounded-lg bg-[#010101]"
-          >
-            <span className="text-white">
-              <AceternityLogo />
-            </span>
-          </div>
+          <span className="text-white">
+            <AceternityLogo />
+          </span>
         </div>
-      )}
-
-      {/* Hinged 3D Lid: back face shows ADITHYAN when closed; front face shows screen as it opens */}
+      </div>
       <motion.div
         style={{
           scaleX: scaleX,
@@ -243,59 +500,16 @@ export const Lid = ({
           rotateX: rotate,
           translateY: translate,
           transformStyle: "preserve-3d",
-          transformOrigin: startClosed ? "bottom" : "top",
+          transformOrigin: "top",
         }}
-        className={cn(
-          "h-[22rem] w-[32rem] rounded-2xl bg-[#050505] p-2",
-          startClosed ? "relative z-20" : "absolute inset-0 h-96",
-        )}
+        className="absolute inset-0 h-96 w-[32rem] rounded-2xl bg-[#010101] p-2"
       >
-        {/* Outer Aluminum/Obsidian Lid Back (visible when closed) */}
-        <div
-          style={{
-            transform: "rotateX(180deg) translateZ(2px)",
-            backfaceVisibility: "hidden",
-            boxShadow:
-              "0px 0px 0px 1px rgba(255,255,255,0.16) inset, 0px 24px 60px rgba(0,0,0,0.9)",
-          }}
-          className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-[#161616] via-[#090909] to-[#030303]"
-        >
-          {/* Subtle brushed metallic hairline */}
-          <div className="pointer-events-none absolute inset-3 rounded-xl border border-white/10" />
-          <div className="flex flex-col items-center gap-3">
-            <span className="font-mono text-[10px] tracking-[0.45em] text-neutral-500 uppercase">
-              Portfolio // 2026
-            </span>
-            <span className="font-display text-4xl font-extrabold tracking-[0.28em] text-white uppercase drop-shadow-[0_0_24px_rgba(255,255,255,0.35)]">
-              {lidLabel}
-            </span>
-            <div className="mt-1 h-[1px] w-20 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
-            <span className="font-hand text-xl text-neutral-300">
-              scroll to open ↓
-            </span>
-          </div>
-        </div>
-
-        {/* Inner Screen Face (visible as laptop opens) */}
-        <div
-          style={{
-            backfaceVisibility: "hidden",
-            boxShadow: "0px 0px 0px 1px rgba(255,255,255,0.18) inset",
-          }}
-          className="relative h-full w-full overflow-hidden rounded-xl bg-[#040404]"
-        >
-          {/* Camera notch */}
-          <div className="pointer-events-none absolute top-1.5 left-1/2 z-30 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-white/20 bg-neutral-900" />
-          {screenContent ? (
-            <div className="h-full w-full">{screenContent}</div>
-          ) : (
-            <img
-              src={src as string}
-              alt="Portfolio screen preview"
-              className="absolute inset-0 h-full w-full rounded-lg object-cover object-left-top"
-            />
-          )}
-        </div>
+        <div className="absolute inset-0 rounded-lg bg-[#272729]" />
+        <img
+          src={src as string}
+          alt="aceternity logo"
+          className="absolute inset-0 h-full w-full rounded-lg object-cover object-left-top"
+        />
       </motion.div>
     </div>
   );
